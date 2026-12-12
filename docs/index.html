@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Yapay zekâ iddialarını parçalara ayır, kaynakları araştır ve bulgularını kaydet.">
+  <meta name="theme-color" content="#f5f2e9">
+  <title>Yapay Zekâ İddia Dedektifi</title>
+  <link rel="icon" href="./ikon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="atla" href="#icerik">İçeriğe geç</a>
+  <header class="ust">
+    <div class="sar satir">
+      <a class="marka" href="#inceleme"><img src="./ikon.svg" alt="" width="32" height="32"> İddia Dedektifi</a>
+      <button id="tema" type="button">Koyu tema</button>
+    </div>
+  </header>
+  <main id="icerik" class="sar" tabindex="-1">
+    <h1>Yapay Zekâ<br>İddia Dedektifi</h1>
+    <p class="giris">Bir paylaşımı parçalarına ayır, kaynağını bul ve kanıtın ne söylediğini kendi notlarınla kaydet.</p>
+    <nav class="sekmeler" aria-label="Çalışma alanları">
+      <a href="#inceleme" id="inceleme-sekmesi" aria-current="page">İddia inceleme</a>
+      <a href="#alistirma" id="alistirma-sekmesi">Alıştırma</a>
+    </nav>
+    <section id="inceleme" aria-labelledby="inceleme-baslik">
+      <div class="calisma">
+        <form id="iddia-form" class="panel">
+          <h2 id="inceleme-baslik">İncelenecek iddia</h2>
+          <label for="metin">Başlık veya gönderi metni</label>
+          <textarea id="metin" rows="6" maxlength="100000" required placeholder="İncelemek istediğin metni buraya yapıştır."></textarea>
+          <button class="birincil" type="submit">İncele</button>
+        </form>
+        <aside class="ornek-panel" aria-labelledby="ornek-baslik">
+          <h2 id="ornek-baslik">Kurgusal örnekler</h2>
+          <p>Bir örnek seçerek incelemeye başla.</p>
+          <div id="ornekler"></div>
+        </aside>
+      </div>
+      <section id="sonuc" hidden aria-labelledby="sonuc-baslik">
+        <h2 id="sonuc-baslik" tabindex="-1">İnceleme</h2>
+        <h3>İşaretler</h3>
+        <div id="isaretler"></div>
+        <h3>İddia parçaları ve kaynak notları</h3>
+        <div id="parcalar"></div>
+        <h3>Rapor</h3>
+        <div class="eylemler">
+          <button id="rapor-kopyala">Raporu kopyala</button>
+          <button id="rapor-indir">.md indir</button>
+          <button id="rapor-yazdir">Yazdır</button>
+        </div>
+        <div id="rapor-yedek" hidden>
+          <label for="rapor-metni">Rapor metni</label>
+          <textarea id="rapor-metni" rows="5" readonly></textarea>
+        </div>
+        <details class="panel claude">
+          <summary>Claude ile derinlemesine incele</summary>
+          <p>Claude’u açtığında istem ve iddia metni Claude’a aktarılır. Kendi hesabınla yanıt alabilir, ardından JSON yanıtını buraya yapıştırabilirsin.</p>
+          <div class="eylemler">
+            <a class="dugme" id="claude-ac" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Claude’da aç</a>
+            <button id="istem-kopyala">İstemi kopyala</button>
+          </div>
+          <div id="istem-yedek" hidden>
+            <label for="istem-metni">Claude istemi</label>
+            <textarea id="istem-metni" rows="5" readonly></textarea>
+          </div>
+          <form id="claude-form">
+            <label for="claude-metni">Claude’un JSON yanıtı</label>
+            <textarea id="claude-metni" rows="5" maxlength="100000" required></textarea>
+            <button type="submit">Yanıtı göster</button>
+          </form>
+          <div id="claude-sonuc"></div>
+        </details>
+      </section>
+    </section>
+    <section id="alistirma" hidden aria-labelledby="alistirma-baslik">
+      <div class="panel">
+        <h2 id="alistirma-baslik">Kanıt mı, yorum mu?</h2>
+        <p>Her kurgusal cümle için en uygun sınıfı seç.</p>
+        <p id="puan" role="status"></p>
+        <div id="soru"></div>
+      </div>
+    </section>
+    <p id="durum" role="status"></p>
+    <noscript>İddiaları incelemek için JavaScript’i etkinleştir.</noscript>
+    <details class="yardim">
+      <summary>Nasıl kullanılır ve sınırlamalar</summary>
+      <p>Metni yapıştırıp İncele’ye bas. İşaretleri ve doğrulama sorularını kullanarak birincil kaynakları bul. Kaynağın ne söylediğini not al ve raporu dışa aktar.</p>
+      <p>Araç Türkçe metindeki kalıpları kullanır. Bağlamı veya bağlantıların içeriğini doğrulayamaz ve iddianın doğru ya da yanlış olduğuna karar vermez. Veriler bu tarayıcıda saklanır.</p>
+    </details>
+    <footer><button id="sil" type="button">Verilerimi sil</button></footer>
+  </main>
+  <article id="baski" hidden aria-label="İddia inceleme raporu"></article>
+</body>
+</html>
