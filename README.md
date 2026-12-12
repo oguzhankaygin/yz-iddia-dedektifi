@@ -12,6 +12,12 @@
 
 Taslak, son incelenen iddia, kaynak notları, Claude yanıt taslağı, alıştırma sonuçları ve tema tercihi bu tarayıcının yerel depolamasında tutulur. Yeni bir metni incelemek önceki incelemenin notlarını ve Claude yanıtını değiştirir. **Verilerimi sil** çalışma verilerini bu tarayıcıdan kaldırır. Claude’a gönderilen veriler harici hizmetin kendi koşullarına tabidir.
 
+## İddiayı paylaş
+
+İncelemeden sonra **İddiayı paylaş** düğmesine bas. Tarayıcının paylaşım menüsünü kullan veya kopyalanan bağlantıyı gönder. Pano kullanılamazsa bağlantıyı ekrandaki alandan kopyala. Bağlantıyı açan kişide metin kutuya gelir ve otomatik incelenir.
+
+Bağlantı yalnızca iddia metnini URL’nin sunucuya gönderilmeyen parçasında taşır. Kaynak notları, durum seçimleri ve Claude yanıtı tarayıcıda kalır. En fazla 20.000 karakterlik iddia paylaşılabilir. 8.000 karakteri aşan bağlantıları bazı uygulamalar kesebilir.
+
 ## Sınırlamalar
 
 Sınıflandırma Türkçe ifade kalıplarına dayanır ve her parça için bir ana sınıf önerir ve kaynak atfı veya duygu çağrısı gibi nitelikleri ayrıca gösterir. İroni, çok anlamlı ifadeler ve uzun karmaşık cümleler yanlış sınıflandırılabilir. İşaretler araştırma için başlangıç noktasıdır. Kaynak bağlantıları açılıp taranmaz ve araç doğru/yanlış hükmü vermez. Claude çıktısını da asıl metin ve birincil kaynaklarla karşılaştır.

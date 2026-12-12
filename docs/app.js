@@ -3,6 +3,7 @@ import { durumlar, ozetRapor, eskiNotlariTasi } from './lib/kanit.js';
 import { iddiaIstemi, claudeBaglantisi, claudeYaniti } from './lib/claude.js';
 import { ornekler } from './lib/ornekler.js';
 import { alistirmalar, puanla } from './lib/alistirma.js';
+import { BAGLANTI_SINIRI, iddiaKodla, iddiaCoz, paylasimAdresi } from './lib/paylas.js';
 
 const $ = id => document.getElementById(id);
 const depoAnahtari = 'yz-iddia-dedektifi';
@@ -115,6 +116,9 @@ function incelemeGoster(odak = false) {
   $('isaretler').replaceChildren();
   $('parcalar').replaceChildren();
   $('rapor-yedek').hidden = true;
+  $('paylas-yedek').hidden = true;
+  $('paylas-metni').value = '';
+  $('paylas-uyari').textContent = '';
   $('istem-yedek').hidden = true;
   $('claude-sonuc').replaceChildren();
   $('claude-metni').value = claudeMetni;
@@ -171,6 +175,12 @@ $('iddia-form').onsubmit = olay => {
     $('metin').focus();
     return;
   }
+  incelemeyiKaydet(yeniMetin, yeniParcalar);
+  bildir(`${parcalar.length} parça incelendi. ${isaretListesi.length} işaret bulundu.`);
+  kaydet();
+};
+
+function incelemeyiKaydet(yeniMetin, yeniParcalar) {
   if (yeniMetin !== metin) {
     notlar = {};
     claudeMetni = '';
@@ -179,9 +189,34 @@ $('iddia-form').onsubmit = olay => {
   taslak = $('metin').value;
   hesapla(yeniParcalar);
   incelemeGoster(true);
-  bildir(`${parcalar.length} parça incelendi. ${isaretListesi.length} işaret bulundu.`);
+}
+
+async function paylasilanIddiayiYukle() {
+  const hash = location.hash;
+  if (!hash.startsWith('#iddia=')) return;
+  const iddia = await iddiaCoz(hash.slice('#iddia='.length));
+  if (location.hash !== hash) return;
+
+  // Reddedilen veya bozuk bağlantı da yenilemede tekrar sorulmasın.
+  history.replaceState(history.state, '', location.pathname + location.search);
+  const yeniMetin = iddia?.metin.trim() ?? '';
+  const yeniParcalar = iddiaAyristir(yeniMetin);
+  if (!yeniParcalar.length) {
+    bildir('İddia bağlantısı okunamadı. Bağlantının tamamını açmayı dene.');
+    return;
+  }
+
+  const kutudakiMetin = $('metin').value.trim();
+  const kaynakNotuVar = Object.values(notlar).some(not =>
+    [not.kaynak, not.not, not.durum].some(deger => deger?.trim()));
+  if (kutudakiMetin && metin !== yeniMetin && kaynakNotuVar &&
+      !window.confirm('Paylaşılan iddiayı açarsan mevcut incelemenin kaynak notları silinecek. Devam edilsin mi?')) return;
+
+  $('metin').value = iddia.metin;
+  incelemeyiKaydet(yeniMetin, yeniParcalar);
   kaydet();
-};
+  bildir('Paylaşılan iddia yüklendi ve incelendi. Kaynak notların bağlantıya dahil değildir.');
+}
 
 for (const { ad, metin } of ornekler) {
   const sec = dugum('button', ad);
@@ -194,7 +229,7 @@ for (const { ad, metin } of ornekler) {
   $('ornekler').append(sec);
 }
 
-async function kopyala(metin, kutu, alan, basari) {
+async function kopyala(metin, kutu, alan, basari, yedekMesaji = 'Metin seçildi. Tarayıcının kopyalama komutunu kullan.') {
   try {
     await navigator.clipboard.writeText(metin);
     bildir(basari);
@@ -203,9 +238,41 @@ async function kopyala(metin, kutu, alan, basari) {
     $(alan).value = metin;
     $(alan).focus();
     $(alan).select();
-    bildir('Metin seçildi. Tarayıcının kopyalama komutunu kullan.');
+    bildir(yedekMesaji);
   }
 }
+
+$('iddiayi-paylas').onclick = async () => {
+  const dugme = $('iddiayi-paylas');
+  const paylasilanMetin = metin;
+  dugme.disabled = true;
+  $('paylas-yedek').hidden = true;
+  $('paylas-uyari').textContent = '';
+  try {
+    const kod = await iddiaKodla({ metin: paylasilanMetin });
+    // Sıkıştırma sürerken başka bir iddia incelenmiş olabilir.
+    if (paylasilanMetin !== metin) return;
+    const url = paylasimAdresi(location.href, kod);
+    if (url.length > BAGLANTI_SINIRI) {
+      $('paylas-uyari').textContent = 'Bağlantı 8.000 karakteri aşıyor. Bazı uygulamalar bağlantıyı kesebilir.';
+    }
+
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ url });
+        return;
+      } catch (hata) {
+        if (hata.name === 'AbortError') return;
+      }
+    }
+    await kopyala(url, 'paylas-yedek', 'paylas-metni', 'İddia bağlantısı kopyalandı.',
+      'İddia bağlantısı seçildi. Tarayıcının kopyalama komutunu kullan.');
+  } catch (hata) {
+    bildir(hata instanceof RangeError ? hata.message : 'İddia bağlantısı oluşturulamadı.');
+  } finally {
+    dugme.disabled = false;
+  }
+};
 
 $('rapor-kopyala').onclick = () => kopyala(ozetRapor(parcalar, notlar, metin), 'rapor-yedek', 'rapor-metni', 'Rapor kopyalandı.');
 $('rapor-indir').onclick = () => {
@@ -370,6 +437,9 @@ if (claudeMetni) claudeGoster();
 const ilkBosSoru = alistirmalar.findIndex((_, i) => !yanitlar[i]);
 soruNo = ilkBosSoru === -1 ? alistirmalar.length : ilkBosSoru;
 alistirmaGoster();
+
+window.addEventListener('hashchange', paylasilanIddiayiYukle);
+paylasilanIddiayiYukle();
 
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').catch(() => {});

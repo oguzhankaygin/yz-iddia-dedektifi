@@ -1,4 +1,4 @@
-const CACHE = 'yz-iddia-dedektifi-v2';
+const CACHE = 'yz-iddia-dedektifi-v3';
 const DOSYALAR = [
   './',
   './index.html',
@@ -12,7 +12,8 @@ const DOSYALAR = [
   './lib/kanit.js',
   './lib/claude.js',
   './lib/ornekler.js',
-  './lib/alistirma.js'
+  './lib/alistirma.js',
+  './lib/paylas.js'
 ];
 
 self.addEventListener('install', olay => {

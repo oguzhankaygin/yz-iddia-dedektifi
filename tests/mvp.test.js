@@ -153,7 +153,7 @@ test('manifest, gerçek site dosyaları ve service worker listesi eşleşir', as
   assert.equal(manifest.start_url, './');
   assert.equal(manifest.scope, './');
   const sw = await oku('sw.js');
-  assert.match(sw, /'yz-iddia-dedektifi-v2'/u);
+  assert.match(sw, /'yz-iddia-dedektifi-v3'/u);
   const listeMetni = /const DOSYALAR = \[([^\]]+)\]/u.exec(sw)[1];
   const liste = new Set([...listeMetni.matchAll(/'([^']+)'/gu)].map(([, dosya]) => dosya));
   const dosyalar = await readdir(kok, { recursive: true, withFileTypes: true });
