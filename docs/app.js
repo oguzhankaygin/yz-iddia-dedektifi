@@ -1,4 +1,5 @@
 import { iddiaAyristir, isaretler, dogrulamaSorulari, siniflar } from './lib/iddia.js';
+import { aramaBaglantilari, aramaSorgusu, SORGU_SINIRI } from './lib/arama.js';
 import { durumlar, ozetRapor, eskiNotlariTasi } from './lib/kanit.js';
 import { iddiaIstemi, claudeBaglantisi, claudeYaniti } from './lib/claude.js';
 import { ornekler } from './lib/ornekler.js';
@@ -70,6 +71,37 @@ function liste(icerikler) {
   const ul = dugum('ul');
   for (const metin of icerikler) ul.append(dugum('li', metin));
   return ul;
+}
+
+function kaynakArama(parca) {
+  const kutu = dugum('details', undefined, 'arama');
+  kutu.append(dugum('summary', 'Kaynak ara'));
+  const alan = dugum('input');
+  alan.id = `parca-${parca.id}-sorgu`;
+  alan.type = 'search';
+  alan.maxLength = SORGU_SINIRI;
+  alan.value = aramaSorgusu(parca.metin);
+  const etiket = dugum('label', 'Arama sözcükleri (düzenleyebilirsin)');
+  etiket.htmlFor = alan.id;
+  const baglantilar = dugum('ul');
+  const guncelle = () => {
+    const ogeler = aramaBaglantilari(alan.value);
+    baglantilar.replaceChildren(...ogeler.map(({ ad, aciklama, url }) => {
+      const li = dugum('li');
+      const a = dugum('a', ad);
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      li.append(a, document.createTextNode(` — ${aciklama}`));
+      return li;
+    }));
+    if (!ogeler.length) baglantilar.append(dugum('li', 'Aramak için birkaç sözcük yaz.'));
+  };
+  alan.addEventListener('input', guncelle);
+  guncelle();
+  kutu.append(etiket, alan, baglantilar,
+    dugum('p', 'Bağlantılar yeni sekmede açılır; arama sözcükleri ilgili siteye gider. Bulduğun birincil kaynağı aşağıya ekle.', 'kanit'));
+  return kutu;
 }
 
 function kaynakAlanlari(parca) {
@@ -145,6 +177,7 @@ function incelemeGoster(odak = false) {
       kart.append(dugum('strong', 'Doğrulama soruları'),
         liste(soruHaritasi.get(parca.id).map(({ soru, nereye }) => `${soru} ${nereye}`)));
     }
+    if (soruHaritasi.has(parca.id)) kart.append(kaynakArama(parca));
     if (soruHaritasi.has(parca.id) || notlar[parca.id]) kart.append(kaynakAlanlari(parca));
     icerik.append(kart);
   }

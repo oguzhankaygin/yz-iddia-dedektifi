@@ -70,6 +70,11 @@ button:disabled { cursor: default; color: var(--soluk); }
 .dikkat { color: var(--dikkat); }
 .kanit { color: var(--soluk); }
 .notlar { max-width: 46rem; margin-top: 1rem; }
+.arama { max-width: 46rem; margin-top: .75rem; }
+.arama ul { padding-left: 1.2rem; }
+.arama li { margin-block: .35rem; }
+.arama a { display: inline-block; min-height: 24px; padding-block: .1rem; }
+@media print { .arama { display: none; } }
 .claude, .yardim { margin-top: 1.25rem; }
 .claude form { margin-top: 1rem; }
 summary { cursor: pointer; min-height: 44px; align-content: center; font-weight: 700; }

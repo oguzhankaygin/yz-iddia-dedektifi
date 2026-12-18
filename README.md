@@ -5,7 +5,7 @@
 ## Kullanım
 
 1. Bir başlık veya gönderiyi yapıştırıp **İncele** düğmesine bas. Başlamak için üç kurgusal örnekten birini de seçebilirsin.
-2. Her olgu iddiasının doğrulama sorularını izle. Makale, teknik rapor veya modelin geliştiricisinin duyurusu gibi birincil kaynakları ara. Bağlantıyı, kaynağın ne dediğini ve kendi değerlendirmeni ilgili parçaya ekle.
+2. Her olgu iddiasının doğrulama sorularını izle. Makale, teknik rapor veya modelin geliştiricisinin duyurusu gibi birincil kaynakları ara. Bağlantıyı, kaynağın ne dediğini ve kendi değerlendirmeni ilgili parçaya ekle. Her parçadaki **Kaynak ara** bölümü, iddiadan çıkarılan arama sözcükleriyle Google Akademik, arXiv, DergiPark, doğrulama platformları (teyit.org, Doğruluk Payı) ve Google Fact Check aramalarını açar. Sözcükleri düzenleyebilirsin. Arama yalnızca bağlantıya tıkladığında, sözcükler ilgili siteye gönderilerek yapılır.
 3. Raporu kopyala, Markdown dosyası olarak indir veya yazdır.
 4. İstersen **Claude’da aç** ile kendi Claude hesabında ayrıntılı inceleme yap. Uzun istemlerde **İstemi kopyala** seçeneğini kullan ve istemi boş sohbete yapıştır. Claude’un JSON yanıtını araca geri yapıştırıp **Yanıtı göster** düğmesine bas.
 5. **Alıştırma** alanında 10 kurgusal cümleyi sınıflandırıp anında geri bildirim al.
