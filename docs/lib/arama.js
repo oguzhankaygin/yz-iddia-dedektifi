@@ -39,7 +39,8 @@ export const aramaKaynaklari = [
 ];
 
 export function aramaBaglantilari(sorgu) {
-  const temiz = typeof sorgu === 'string' ? sorgu.replace(/\s+/gu, ' ').trim().slice(0, SORGU_SINIRI) : '';
+  const temiz = typeof sorgu === 'string'
+    ? [...sorgu.replace(/\s+/gu, ' ').trim()].slice(0, SORGU_SINIRI).join('').toWellFormed().trim() : '';
   if (!temiz) return [];
   return aramaKaynaklari.map(([ad, aciklama, url]) => ({ ad, aciklama, url: url(temiz) }));
 }

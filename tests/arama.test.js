@@ -28,3 +28,8 @@ test('bağlantılar sorguyu kodlar ve yalnızca https kullanır', () => {
   assert.match(ogeler[3].url, /site%3Ateyit\.org/u);
   assert.deepEqual(aramaBaglantilari('   '), []);
 });
+
+test('sınırda kesilen emoji ve yalnız vekil karakter hata vermez', () => {
+  assert.equal(aramaBaglantilari('a'.repeat(119) + '😀😀').length, 5);
+  assert.equal(aramaBaglantilari('model \uD83D').length, 5);
+});
